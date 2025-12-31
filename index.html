@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram DM – Working</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Inter,-apple-system,BlinkMacSystemFont;
+    }
+
+    body{
+      background:#000;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* PHONE */
+    .phone{
+      width:375px;
+      height:740px;
+      background:#fff;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:0 40px 90px rgba(0,0,0,.8);
+      position:relative;
+    }
+
+    /* HEADER */
+    .header{
+      padding:14px 16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #e5e7eb;
+    }
+    .header-left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .username{font-weight:600}
+    .icons{font-size:20px}
+
+    /* SEARCH */
+    .search{padding:10px 16px}
+    .search input{
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:none;
+      background:#f3f4f6;
+      outline:none;
+    }
+
+    /* CHAT LIST */
+    .chat{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:14px 16px;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .chat:hover{background:#f5f5f5}
+    .chat:active{transform:scale(.97)}
+
+    .avatar{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:600;
+    }
+
+    /* AVATAR THEMES */
+    .batman{
+      background:linear-gradient(135deg,#111,#374151);
+    }
+    .vecna{
+      background:linear-gradient(135deg,#7f1d1d,#000);
+    }
+    .antony{
+      background:linear-gradient(135deg,#facc15,#b45309);
+    }
+
+    .chat-info{flex:1}
+    .chat-name{font-weight:600;font-size:14px}
+    .chat-msg{font-size:13px;color:#6b7280}
+
+    .unread{
+      width:10px;
+      height:10px;
+      background:#0095f6;
+      border-radius:50%;
+    }
+
+    /* CHAT SCREEN */
+    .chat-screen{
+      position:absolute;
+      inset:0;
+      display:none;
+      flex-direction:column;
+      animation:slide .3s ease;
+    }
+
+    /* CHAT HEADER */
+    .chat-header{
+      padding:14px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#fff;
+    }
+    .back{font-size:22px;cursor:pointer}
+
+    /* CHAT BODY */
+    .chat-body{
+      flex:1;
+      padding:16px;
+      overflow-y:auto;
+    }
+
+    /* CHAT THEMES */
+    .chat-screen.batman .chat-body{
+      background:radial-gradient(circle at top,#1f2937,#000);
+    }
+    .chat-screen.vecna .chat-body{
+      background:radial-gradient(circle at top,#7f1d1d,#000);
+    }
+    .chat-screen.antony .chat-body{
+      background:radial-gradient(circle at top,#fde047,#b45309);
+    }
+
+    /* MESSAGES */
+    .msg{
+      max-width:72%;
+      padding:12px 16px;
+      margin-bottom:12px;
+      border-radius:22px;
+      animation:pop .25s ease;
+    }
+    .recv{
+      background:#fff;
+    }
+    .sent{
+      background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);
+      color:#fff;
+      margin-left:auto;
+    }
+
+    /* INPUT */
+    .chat-input{
+      display:flex;
+      padding:10px;
+      background:#111;
+      gap:8px;
+    }
+    .chat-input input{
+      flex:1;
+      padding:12px;
+      border-radius:24px;
+      border:none;
+      outline:none;
+    }
+    .chat-input button{
+      padding:12px 18px;
+      border:none;
+      border-radius:24px;
+      background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);
+      color:#fff;
+      cursor:pointer;
+    }
+
+    @keyframes slide{
+      from{transform:translateX(100%)}
+      to{transform:translateX(0)}
+    }
+    @keyframes pop{
+      from{opacity:0;transform:scale(.9)}
+      to{opacity:1;transform:scale(1)}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="phone">
+
+  <!-- INBOX -->
+  <div id="inbox">
+    <div class="header">
+      <div class="header-left">
+        <div class="back">‹</div>
+        <div class="username">kaviii_.23</div>
+      </div>
+      <div class="icons">📹✏️</div>
+    </div>
+
+    <div class="search">
+      <input placeholder="Search">
+    </div>
+
+    <div class="chat" onclick="openChat('batman')">
+      <div class="avatar batman">BM</div>
+      <div class="chat-info">
+        <div class="chat-name">BAT Man</div>
+        <div class="chat-msg">You took my role…</div>
+      </div>
+      <div class="unread"></div>
+    </div>
+
+    <div class="chat" onclick="openChat('vecna')">
+      <div class="avatar vecna">V</div>
+      <div class="chat-info">
+        <div class="chat-name">Vecna</div>
+        <div class="chat-msg">I'm back…</div>
+      </div>
+      <div class="unread"></div>
+    </div>
+
+    <div class="chat" onclick="openChat('antony')">
+      <div class="avatar antony">AD</div>
+      <div class="chat-info">
+        <div class="chat-name">Antony Das</div>
+        <div class="chat-msg">Hi Leo 🔥</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT SCREEN -->
+  <div class="chat-screen" id="chat">
+    <div class="chat-header">
+      <div class="back" onclick="closeChat()">‹</div>
+      <div id="chatTitle"></div>
+    </div>
+
+    <div class="chat-body" id="chatBody"></div>
+
+    <div class="chat-input">
+      <input id="input" placeholder="Message…">
+      <button onclick="send()">Send</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const inbox = document.getElementById("inbox");
+const chat = document.getElementById("chat");
+const chatBody = document.getElementById("chatBody");
+const chatTitle = document.getElementById("chatTitle");
+
+function openChat(name) {
+  console.log('Opening chat for:', name); // Debugging log to check if the function is firing
+  inbox.style.display = "none";
+  chat.style.display = "flex";
+  chat.className = "chat-screen " + name;
+  chatBody.innerHTML = "";  // Clear previous messages
+
+  if (name === "batman") {
+    chatTitle.innerText = "BAT Man";
+    chatBody.innerHTML = `
+      <div class="msg recv">You took my role…</div>
+      <div class="msg sent">I'm the real.</div>`;
+  }
+
+  if (name === "vecna") {
+    chatTitle.innerText = "Vecna";
+    chatBody.innerHTML = `
+      <div class="msg recv">I'm back.</div>
+      <div class="msg recv">You all are going to die soon.</div>`;
+  }
+
+  if (name === "antony") {
+    chatTitle.innerText = "Antony Das";
+    chatBody.innerHTML = `<div class="msg recv">Hi Leo 🔥</div>`;
+  }
+}
+
+function closeChat() {
+  chat.style.display = "none";
+  inbox.style.display = "block";
+}
+
+function send() {
+  const input = document.getElementById("input");
+  if (!input.value) return;
+  chatBody.innerHTML += `<div class="msg sent">${input.value}</div>`;
+  input.value = "";
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+</script>
+
+</body>
+</html>
